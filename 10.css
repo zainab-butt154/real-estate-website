@@ -1,0 +1,38 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9f9;
+}
+ /* Navbar */
+.navbar .nav-link {
+  color: white;
+  transition: color 0.3s ease;
+}
+.navbar .nav-link:hover {
+  color: #ffc107;
+}
+.property-box {
+  height: 350px;
+  background: rgb(235, 231, 231);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.property-box:hover {
+  transform: translateY(-5px);
+}
+
+.property-box h5 {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.property-box .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #28a745;
+  margin-top: 10px;
+}

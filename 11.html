@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us - Dream Home</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="11.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Dream Home</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+           <li class="nav-item"><a class="nav-link" href="index.html" target="_blank">Home</a></li>
+           <li class="nav-item"><a class="nav-link" href="9.html" target="_blank">Why Choose Us</a></li>
+           <li class="nav-item"><a class="nav-link" href="10.html" target="_blank">Property Gallery</a></li>
+           <li class="nav-item"><a class="nav-link active" href="11.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="hero container">
+    <div class="intro card mb-3">
+      <h1>Contact Us</h1>
+      <p class="small-muted">Fill this form and our agent will contact you shortly.</p>
+    </div>
+
+    <div class="card-form">
+      <!-- FORM -->
+      <form id="contactForm" class="card" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input id="fullname" name="fullname" type="text" class="form-control" placeholder="Enter Your Name" required>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" required>
+          </div>
+          <div class="col">
+            <label class="form-label">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" class="form-control" placeholder="Enter Your Phone Number" required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">City</label>
+            <input id="city" name="city" type="text" class="form-control" placeholder="Enter Your City">
+          </div>
+          <div class="col">
+            <label class="form-label">Country</label>
+            <select id="country" name="country" class="form-select">
+              <option value="">Select country</option>
+              <option>Pakistan</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col">
+            <label class="form-label">Property Type <span class="req">*</span></label>
+            <select id="ptype" name="ptype" class="form-select" required>
+              <option value="">Select</option>
+              <option>Modern Family Home</option>
+              <option>Luxury Villa</option>
+              <option>Downtown Apartment</option>
+              <option>Beachfront House</option>
+              <option>Country Side Cottage</option>
+              <option>Compact Studio Flat</option>
+              <option>Penthouse Suite</option>
+              <option>Modern Townhouse</option>
+              <option>Lake View Bungalow</option>
+            </select>
+          </div>
+          <div class="col">
+            <label class="form-label">Budget Range (PKR)</label>
+            <input id="budget" name="budget" type="number" class="form-control" placeholder="e.g. 5000000">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea id="message" name="message" rows="4" class="form-control" placeholder="Your message..."></textarea>
+        </div>
+
+        <div class="form-check mb-3">
+          <input id="agree" name="agree" type="checkbox" class="form-check-input" required>
+          <label class="form-check-label" for="agree">I agree to be contacted <span class="req">*</span></label>
+        </div>
+
+        <div class="d-flex gap-2 align-items-center">
+          <button type="submit" class="btn btn-primary">Submit Now</button>
+          <button type="button" id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+          <div id="formStatus" class="status"></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Form JS -->
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      const clearBtn = document.getElementById('clearBtn');
+
+      clearBtn.addEventListener('click', () => {
+        form.reset();
+        status.textContent = '';
+      });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        status.textContent = '';
+        status.className = 'status';
+
+        const name = form.fullname.value.trim();
+        const email = form.email.value.trim();
+        const phone = form.phone.value.trim();
+        const ptype = form.ptype.value;
+
+        if(!name || !email || !phone || !ptype || !form.agree.checked){
+          status.textContent = 'Please fill all required fields.';
+          status.className = 'status error';
+          return;
+        }
+
+        const emailOK = /^\S+@\S+\.\S+$/.test(email);
+        if(!emailOK){
+          status.textContent = 'Invalid email address.';
+          status.className = 'status error';
+          return;
+        }
+
+        status.textContent = 'Sending...';
+        status.className = 'status sending';
+
+        setTimeout(() => {
+          status.textContent = 'Your inquiry has been submitted.';
+          status.className = 'status success';
+          form.reset();
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>

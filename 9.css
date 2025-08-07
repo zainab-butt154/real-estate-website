@@ -1,0 +1,101 @@
+/* General Body Styling */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* Navbar Styling */
+.navbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ffffff !important;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: #ffffff !important;
+  margin-left: 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+  text-decoration: underline;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Section Styling */
+.section {
+  min-height: 85vh; /* Full screen height */
+  padding: 100px 20px;
+  background-color: rgb(252, 232, 190);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Section Heading */
+.section h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #171718; /* Deep elegant blue */
+  margin-bottom: 20px;
+}
+
+/* Section Paragraph */
+.section p.lead {
+  font-size: 1.2rem;
+  color: #02031b; /* Subtle dark grey-blue */
+  max-width: 800px;
+  margin: 0 auto 40px;
+}
+
+/* Feature Boxes */
+.section h4 {
+  color: #04048a; /* Bootstrap info blue */
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.section .col-md-4 p {
+  color: #171718;
+  font-size: 1rem;
+  padding: 0 10px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+  .section {
+    padding: 60px 15px;
+  }
+
+  .section h2 {
+    font-size: 2rem;
+  }
+
+  .section p.lead {
+    font-size: 1rem;
+  }
+
+  .section h4 {
+    font-size: 1.2rem;
+  }
+}
+
+

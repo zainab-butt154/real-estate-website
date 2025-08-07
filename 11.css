@@ -1,0 +1,42 @@
+body {
+  background: #fafafc;
+  padding-top: 70px;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  max-width: 900px;
+  margin: auto;
+  padding: 15px;
+  background-color: #f3e8ff;
+}
+.intro {
+  text-align: center;
+  background-color:  #ffffff;
+}
+.card-form .card {
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(177, 173, 173, 0.08);
+  padding: 20px;
+  background-color: #ceacd8;
+}
+
+.req {
+  color: red;
+}
+
+.status {
+  font-size: 0.95rem;
+}
+
+.status.sending {
+  color: #0f172a;
+}
+
+.status.success {
+  color: #065f46;
+}
+
+.status.error {
+  color: #b91c1c;
+}
